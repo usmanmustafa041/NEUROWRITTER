@@ -1,0 +1,15 @@
+.git
+.venv
+.pytest_cache
+datasets
+sample_data
+tmp
+data/*.db
+data/eeg/*
+data/reports/*
+*.log
+*.pid
+*.pdf
+tests
+scripts
+models/synthetic_cnn.npz

@@ -1,5 +1,4 @@
 import numpy as np
-from lime.lime_tabular import LimeTabularExplainer
 from ..config import settings
 from ..domain import Explanation, LimeFeature, Prediction, ProcessedEEG
 from .inference import CNNInferenceComponent
@@ -20,17 +19,31 @@ class LimeExplainabilityComponent:
             center = np.mean(features, axis=0, keepdims=True)
             synthetic = center + rng.normal(0, 0.05, (4, features.shape[1]))
             background = np.vstack([features, synthetic])
-        explainer = LimeTabularExplainer(
-            background, feature_names=names, class_names=["non-epileptic", "epileptic"],
-            mode="classification", discretize_continuous=True, random_state=42,
-        )
         segment_index = int(np.argmax(prediction.segment_probabilities))
-        exp = explainer.explain_instance(
-            features[segment_index], model.predict_probabilities,
-            num_features=min(8, features.shape[1]), num_samples=settings.lime_samples,
-        )
+        # LIME: perturb the local instance, weight samples by proximity, and fit
+        # an interpretable weighted ridge surrogate to the black-box probability.
+        rng = np.random.default_rng(42)
+        instance = features[segment_index].astype(float)
+        scale = np.maximum(np.std(background, axis=0), .05)
+        samples = np.tile(instance, (settings.lime_samples, 1))
+        replace = rng.random(samples.shape) < .5
+        donors = background[rng.integers(0, len(background), settings.lime_samples)]
+        noise = rng.normal(0, scale * .08, samples.shape)
+        samples = np.where(replace, donors + noise, samples)
+        samples[0] = instance
+        distances = np.sqrt(np.mean(((samples - instance) / scale) ** 2, axis=1))
+        weights = np.exp(-(distances ** 2) / (.75 ** 2))
+        target = model.predict_probabilities(samples)[:, 1]
+        design = np.column_stack([np.ones(len(samples)), (samples - instance) / scale])
+        weighted_design = design * np.sqrt(weights)[:, None]
+        weighted_target = target * np.sqrt(weights)
+        ridge = np.eye(design.shape[1]) * 1e-3; ridge[0, 0] = 0
+        coefficients = np.linalg.solve(weighted_design.T @ weighted_design + ridge,
+                                       weighted_design.T @ weighted_target)[1:]
+        feature_ids = np.argsort(np.abs(coefficients))[-min(8, len(coefficients)):][::-1]
         mapped = []
-        for feature_id, weight in exp.local_exp[1]:
+        for feature_id in feature_ids:
+            weight = coefficients[feature_id]
             channel = data.channel_names[feature_id % n_channels]
             mapped.append(LimeFeature(names[feature_id], float(weight), channel, segment_index))
         mapped.sort(key=lambda item: abs(item.weight), reverse=True)
