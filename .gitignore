@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+tmp/
+*.log
+*.pid
+neurowriter-report-*.pdf
+.vercel/
+data/*.db
+data/eeg/*
+data/reports/*
+datasets/chbmit/**/*.edf
+sample_data/*.edf
+!data/eeg/.gitkeep
+!data/reports/.gitkeep

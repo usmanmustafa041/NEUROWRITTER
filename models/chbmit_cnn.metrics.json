@@ -1,0 +1,62 @@
+{
+  "dataset": "CHB-MIT Scalp EEG Database v1.0.0",
+  "architecture": "1D CNN over channel features",
+  "window_seconds": 10,
+  "patient_split": {
+    "train": [
+      "chb01",
+      "chb03"
+    ],
+    "validation": [
+      "chb02"
+    ],
+    "test": [
+      "chb05"
+    ]
+  },
+  "files": {
+    "train": [
+      "chb01/chb01_03.edf",
+      "chb01/chb01_01.edf",
+      "chb03/chb03_01.edf",
+      "chb03/chb03_05.edf"
+    ],
+    "validation": [
+      "chb02/chb02_16.edf",
+      "chb02/chb02_01.edf"
+    ],
+    "test": [
+      "chb05/chb05_06.edf",
+      "chb05/chb05_01.edf"
+    ]
+  },
+  "raw_seizure_windows": {
+    "train": 11,
+    "validation": 9,
+    "test": 13
+  },
+  "decision_threshold": 0.09,
+  "validation": {
+    "accuracy": 0.8253275109170306,
+    "precision": 0.12195121951219512,
+    "recall": 0.5555555555555556,
+    "specificity": 0.8363636363636363,
+    "f1": 0.2,
+    "tp": 5,
+    "fp": 36,
+    "tn": 184,
+    "fn": 4
+  },
+  "test": {
+    "accuracy": 0.9356223175965666,
+    "precision": 0.4444444444444444,
+    "recall": 0.6153846153846154,
+    "specificity": 0.9545454545454546,
+    "f1": 0.5161290322580646,
+    "tp": 8,
+    "fp": 10,
+    "tn": 210,
+    "fn": 5
+  },
+  "warning": "Research prototype trained on four subjects; not clinically validated."
+}

@@ -1,0 +1,11 @@
+{
+  "model": "1D CNN",
+  "training_source": "synthetic EEG-like features",
+  "train_samples": 1900,
+  "test_samples": 500,
+  "seed": 41,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "warning": "Demonstration model only; not clinically validated."
+}

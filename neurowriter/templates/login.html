@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Sign in · NeuroWriter{% endblock %}{% block content %}
+<section class="login-shell">
+  <div class="login-visual">
+    <div class="visual-inner"><div class="login-brand"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M4 17h5l2.5-8 4.5 15 3.5-11 2 4H28"/></svg></span>NeuroWriter</div>
+      <div class="hero-copy"><span class="overline light">Phase.01 // Explainable intelligence</span><h1>Understand the<br><em>neural signal.</em></h1><p>Move from raw EEG recordings to transparent, reviewable evidence through a luminous component-based analysis workflow.</p></div>
+      <div class="wave-card"><div class="wave-head"><span>Live preview</span><span class="live-dot">System ready</span></div><svg viewBox="0 0 800 150" preserveAspectRatio="none"><path class="gridline" d="M0 30H800M0 75H800M0 120H800"/><path class="wave" d="M0 78 L45 76 62 70 78 83 92 76 128 78 148 74 162 80 180 78 210 76 226 72 239 84 248 37 257 119 269 61 280 91 292 73 314 78 355 76 370 70 386 84 401 76 449 78 470 75 489 81 511 76 535 78 550 71 562 88 574 42 583 112 596 59 608 91 622 73 648 78 700 76 725 71 748 83 770 76 800 78"/></svg><div class="wave-meta"><span>4 channels</span><span>128 Hz</span><span>LIME enabled</span></div></div>
+    </div>
+  </div>
+  <div class="login-form-wrap"><form class="login-card" method="post"><span class="overline">Secure clinical workspace</span><h2>Welcome back</h2><p>Enter your credentials to continue.</p><label>Username<div class="input-wrap"><span>◎</span><input name="username" required autocomplete="username" placeholder="Enter your username"></div></label><label>Password<div class="input-wrap"><span>⌁</span><input type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"></div></label><button class="primary full">Sign in <span>→</span></button><div class="demo-account"><span>i</span><p><b>Demo access</b><br>admin / admin123</p></div></form><small class="privacy">Local deployment · Your EEG data stays on this server</small></div>
+</section>{% endblock %}
