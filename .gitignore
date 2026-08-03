@@ -14,3 +14,6 @@ datasets/chbmit/**/*.edf
 sample_data/*.edf
 !data/eeg/.gitkeep
 !data/reports/.gitkeep
+
+.vercel
+.env*
