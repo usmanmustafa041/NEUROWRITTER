@@ -35,8 +35,8 @@ h1,h2,h3{color:#153d58}.page-head h1{color:#143d58}.overline{color:#128db7}.pane
 @media(max-width:560px){.topbar{top:7px;margin-top:7px;border-radius:14px}.top-nav{overflow:auto;justify-content:flex-start}.top-nav a{white-space:nowrap}.top-profile{margin-left:0}.top-nav a:nth-child(3){display:none}}
 
 /* More transparent glass and user-selectable dark theme */
-.login-brand{width:215px;height:70px;overflow:hidden;border-radius:12px;background:#edfaff;box-shadow:0 10px 28px #020d2f33}.login-brand img{display:block;width:215px;height:70px;object-fit:cover;object-position:center 47%}
-.top-brand{min-width:178px;height:48px;overflow:hidden;border-radius:10px}.top-brand img{display:block;width:172px;height:48px;object-fit:cover;object-position:center 47%;mix-blend-mode:multiply}
+.login-brand{width:min(330px,100%);height:auto;overflow:hidden;border-radius:15px;background:#edfaff;box-shadow:0 14px 32px #020d2f33}.login-brand img{display:block;width:100%;height:auto;aspect-ratio:1.63;object-fit:contain}
+.top-brand{min-width:145px;width:145px;height:58px;overflow:hidden;border-radius:12px;background:#edfaff;box-shadow:0 7px 18px #51bce638}.top-brand img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .topbar{border-color:rgba(255,255,255,.68);background:linear-gradient(115deg,rgba(255,255,255,.28),rgba(225,247,255,.13));box-shadow:0 14px 40px rgba(74,126,167,.13),inset 0 1px rgba(255,255,255,.72);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%)}
 .theme-toggle{display:grid;place-items:center;width:31px;height:31px;padding:0;border:1px solid #c5e3ee;border-radius:8px;background:rgba(247,253,255,.55);color:#31728f;font-size:16px;font-weight:700;cursor:pointer}.theme-toggle:hover{background:#e2f6fc}
 html[data-theme="dark"]{--ink:#e5f6ff;--muted:#a6bdd0;--teal:#4ad5f2;--mint:#183a59;--blue:#1b3159;--violet:#312856;--canvas:#0d1530;--line:#76cce53d;--white:#152143;--danger:#ff9bb0;--danger-bg:#402440;--shadow:0 20px 60px rgba(1,7,27,.36)}
