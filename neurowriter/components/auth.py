@@ -33,3 +33,16 @@ class AuthService:
         db.commit()
         db.refresh(user)
         return user
+
+    def update_user(self, db: Session, user: User, role: str, password: str | None = None) -> User:
+        """Update account access without exposing or storing a plain-text password."""
+        if role not in {"admin", "analyst"}:
+            raise ValueError("Select a valid role.")
+        if password and len(password) < 8:
+            raise ValueError("A replacement password must be at least 8 characters.")
+        user.role = role
+        if password:
+            user.password_hash = self.passwords.hash(password)
+        db.commit()
+        db.refresh(user)
+        return user

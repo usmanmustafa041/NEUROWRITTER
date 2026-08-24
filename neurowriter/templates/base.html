@@ -2,27 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#092f35"><title>{% block title %}NeuroWriter{% endblock %}</title>
+  <meta name="theme-color" content="#eef8ff"><title>{% block title %}NeuroWriter{% endblock %}</title>
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
+<canvas id="particle-field" aria-hidden="true"></canvas>
 {% if user %}
-<aside class="sidebar">
-  <a class="brand" href="/dashboard"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M4 17h5l2.5-8 4.5 15 3.5-11 2 4H28"/></svg></span><span>NeuroWriter<small>EEG intelligence</small></span></a>
-  <div class="nav-label">Neural workspace</div>
-  <nav>
-    <a href="/dashboard" class="{% if request.url.path == '/dashboard' %}active{% endif %}"><span>⌂</span>Overview</a>
-    <a href="/upload" class="{% if request.url.path == '/upload' %}active{% endif %}"><span>⇧</span>Upload EEG</a>
-    <a href="/reports" class="{% if request.url.path == '/reports' %}active{% endif %}"><span>▤</span>Reports</a>
+<header class="topbar">
+  <a class="top-brand" href="/dashboard" aria-label="NeuroWriter home"><img src="/static/neurowriter-logo.jpg" alt="NeuroWriter - Epilepsy Diagnostics and XAI Reporting"></a>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a href="/dashboard" class="{% if request.url.path == '/dashboard' %}active{% endif %}">Overview</a>
+    <a href="/upload" class="{% if request.url.path == '/upload' %}active{% endif %}">Upload EEG</a>
+    <a href="/reports" class="{% if request.url.path == '/reports' %}active{% endif %}">Reports</a>
+    {% if user.role == 'admin' %}<a href="/users" class="{% if request.url.path == '/users' %}active{% endif %}">Users</a>{% endif %}
   </nav>
-  {% if user.role == 'admin' %}<div class="nav-label">Administration</div><nav><a href="/users" class="{% if request.url.path == '/users' %}active{% endif %}"><span>♙</span>User management</a></nav>{% endif %}
-  <div class="clinical-note"><b>Clinical support only</b><span>All findings require qualified review.</span></div>
-  <div class="profile"><span class="avatar">{{ user.username[0]|upper }}</span><div><b>{{ user.username }}</b><small>{{ 'Administrator' if user.role == 'admin' else 'Clinical analyst' }}</small></div><form method="post" action="/logout"><button title="Sign out">↗</button></form></div>
-</aside>
+  <div class="top-profile"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><span aria-hidden="true">◐</span></button><span class="avatar">{{ user.username[0]|upper }}</span><div><b>{{ user.username }}</b><small>{{ 'Administrator' if user.role == 'admin' else 'Clinical analyst' }}</small></div><form method="post" action="/logout"><button class="signout" title="Sign out">Sign out</button></form></div>
+</header>
 {% endif %}
 <main class="{% if not user %}public{% endif %}">
-  {% if user %}<div class="mobile-top"><a class="brand" href="/dashboard"><span class="brand-mark">N</span>NeuroWriter</a></div>{% endif %}
   {% if error %}<div class="alert"><span>!</span><div><b>Unable to complete request</b><p>{{ error }}</p></div></div>{% endif %}
   {% block content %}{% endblock %}
 </main>
+<script src="/static/particles.js"></script><script src="/static/theme.js"></script>
 </body></html>

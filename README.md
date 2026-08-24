@@ -23,6 +23,18 @@ uvicorn neurowriter.main:app --reload
 
 Open http://127.0.0.1:8000 and sign in with `admin` / `admin123`. Change the password/secret before any shared deployment.
 
+## Docker and Nginx
+
+The Docker deployment runs the FastAPI analysis service and Nginx as separate containers. Nginx is the only public service and proxies requests to the application. EEG uploads, SQLite metadata, and generated reports are retained in the `neurowriter_data` Docker volume.
+
+```powershell
+docker compose up --build -d
+```
+
+Open http://127.0.0.1:8080. Check status with `docker compose ps` and stop the deployment with `docker compose down`. To retain data, do not add `-v` to the stop command.
+
+For a shared/production deployment, copy `.env.example` to `.env`, set `NEUROWRITER_ENV=production`, provide a 32+ character `NEUROWRITER_SESSION_SECRET`, and replace the default admin password. Put HTTPS/TLS in front of Nginx before enabling production mode; production cookies are HTTPS-only.
+
 For production, set `NEUROWRITER_ENV=production`, a random `NEUROWRITER_SESSION_SECRET` of at least 32 characters, and non-default `NEUROWRITER_ADMIN_USERNAME` / `NEUROWRITER_ADMIN_PASSWORD`. Startup fails safely if production uses insecure defaults, and cookies are marked HTTPS-only.
 
 ## Vercel deployment

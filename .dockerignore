@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+tmp
+data
+datasets
+tests
+scripts
+*.pdf
+*.pyc
+.env
+README.md
+vercel.json

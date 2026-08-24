@@ -213,3 +213,20 @@ def toggle_user(request: Request, user_id: int):
         if target.id == actor.id: raise HTTPException(400, "You cannot disable your own account")
         target.enabled = not target.enabled; db.commit()
     return RedirectResponse("/users", 303)
+
+
+@app.post("/users/{user_id}/update")
+def update_user(request: Request, user_id: int, role: str = Form(...), password: str = Form("")):
+    with SessionLocal() as db:
+        actor = guard(request, db, admin=True)
+        target = db.get(User, user_id)
+        if not target:
+            raise HTTPException(404, "User not found")
+        if target.id == actor.id and role != "admin":
+            raise HTTPException(400, "You cannot remove your own administrator access")
+        try:
+            auth.update_user(db, target, role, password or None)
+        except ValueError as exc:
+            return page(request, "users.html", user=actor, users=db.scalars(select(User).order_by(User.username)).all(),
+                        error=str(exc), status_code=400)
+    return RedirectResponse("/users", 303)

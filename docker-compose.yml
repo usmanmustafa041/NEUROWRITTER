@@ -1,0 +1,37 @@
+services:
+  neurowriter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NEUROWRITER_DATA_DIR: /var/lib/neurowriter
+      NEUROWRITER_ENV: ${NEUROWRITER_ENV:-development}
+      NEUROWRITER_SESSION_SECRET: ${NEUROWRITER_SESSION_SECRET:-change-me-in-production}
+      NEUROWRITER_ADMIN_USERNAME: ${NEUROWRITER_ADMIN_USERNAME:-admin}
+      NEUROWRITER_ADMIN_PASSWORD: ${NEUROWRITER_ADMIN_PASSWORD:-admin123}
+      NEUROWRITER_MODEL_PATH: /app/models/chbmit_cnn.npz
+    volumes:
+      - neurowriter_data:/var/lib/neurowriter
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      neurowriter:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+
+volumes:
+  neurowriter_data:
