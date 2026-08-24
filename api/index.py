@@ -6,7 +6,8 @@ configure an external database and object store instead of this demo adapter.
 import os
 
 os.environ.setdefault("NEUROWRITER_DATA_DIR", "/tmp/neurowriter-data")
-os.environ.setdefault("NEUROWRITER_ENV", "production")
+os.environ.setdefault("NEUROWRITER_ENV", "development")
+os.environ.setdefault("NEUROWRITER_SESSION_SECRET", os.getenv("NEUROWRITER_SESSION_SECRET", "vercel-demo-secret-key-1234567890ab"))
 
 from neurowriter.main import app
 
