@@ -8,6 +8,7 @@
     toggle.title = toggle.getAttribute("aria-label");
     toggle.firstElementChild.textContent = theme === "dark" ? "☀" : "◐";
   };
-  apply(stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  // NeuroWriter uses a light clinical theme by default for maximum readability.
+  apply("light");
   toggle.addEventListener("click", () => { const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("neurowriter-theme", next); apply(next); });
 })();
